@@ -27,18 +27,18 @@ For text processing of Wikipedia pages, you will need to install [nltk](https://
 
 # Getting data
 
-All told, you'll need probably 20 GB or so of free space on your hard drive to hold all of the raw data. For the sake of this tutorial, we'll assume all of your results will be put in a directory called ~/wikiw2v.
+All told, you'll need probably 20 GB or so of free space on your hard drive to hold all of the raw data. For the sake of this tutorial, we'll assume all of your results will be put in a directory called ~/wiki2vec.
 
 Download the publicly available [word2vec vectors file](https://drive.google.com/file/d/0B7XkCwpI5KDYNlNUTTlSS21pQmM/edit?usp=sharing) from the [word2vec website](https://code.google.com/archive/p/word2vec/). This file contains 300-dimensional vectors for 3 million words and phrases, trained on a Google News data set with about 100 billion words. You must convert it from binary format to a text file:
 
 ```bash
-prep-vectors.sh GoogleNews-vectors-negative300.bin ~/wikiw2v/vectors.txt
+prep-vectors.sh GoogleNews-vectors-negative300.bin ~/wiki2vec/vectors.txt
 ```
 
 Next, download a [dump of Wikipedia](https://www.dropbox.com/s/y2s60rkmzpmhh6h/enwiki-latest-pages-articles.xml.bz2?dl=0). This file is the version used by Zippi et al., though you can also use a more recent Wikipedia dump. Unzip the file. Then run:
 
 ```bash
-WikiExtractor.py enwiki-latest-pages-articles.xml -o ~/wikiw2v/wikitext
+WikiExtractor.py enwiki-latest-pages-articles.xml -o ~/wiki2vec/wikitext
 ```
 
 This will create a set of text files with all of the text (without markup) of every Wikipedia article.
@@ -50,7 +50,7 @@ Finally, download the [item map](https://www.dropbox.com/s/7kpg9g8o5mea302/items
 Once WikiExtractor has finished running, and you have a prepared item map file, the next step is to obtain text just for the items of interest. We will also process the text to obtain a simplified "bag-of-words" representing the content of the article. In the Terminal, run:
 
 ```bash
-prep-text.sh path_to_map_file ~/wikiw2v/wikitext ~/wikiw2v
+prep-text.sh path_to_map_file ~/wiki2vec/wikitext ~/wiki2vec
 ```
 
 If any items are not found in Wikipedia, an error will be thrown. If this happens, go back to your map file to edit it and make sure that each item has a valid Wikipedia page.
@@ -64,10 +64,10 @@ When `prep-text.sh` finishes, you should see a directory called itemtext_bag, wh
 To create a vector for each article, based on a weighted combination of word2vec vectors:
 
 ```bash
-get-text-vectors.sh ~/wikiw2v/items_orig.txt ~/wikiw2v/itemtext_bag ~/wikiw2v/vectors.txt ~/wikiw2v
+get-text-vectors.sh ~/wiki2vec/items_orig.txt ~/wiki2vec/itemtext_bag ~/wiki2vec/vectors.txt ~/wiki2vec
 ```
 
-This will create a new file, ~/wikiw2v/items_vec.txt, with the vector for each item. The first column shows the item (with spaces, if any, replaced with underscores). The remaining columns give the value of each vector along the 300 dimensions.
+This will create a new file, ~/wiki2vec/items_vec.txt, with the vector for each item. The first column shows the item (with spaces, if any, replaced with underscores). The remaining columns give the value of each vector along the 300 dimensions.
 
 Note that the vectors may vary in length, due to variance in the length of each article. Therefore, when comparing vectors, for example to obtain a representational dissimilarity matrix (RDM), you should use a distance metric that is insensitive to vector length, such as correlation distance or cosine distance.
 
