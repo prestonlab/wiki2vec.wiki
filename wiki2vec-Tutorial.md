@@ -71,6 +71,27 @@ This will create a new file, ~/wiki2vec/items_vec.txt, with the vector for each 
 
 Note that the vectors may vary in length, due to variance in the length of each article. Therefore, when comparing vectors, for example to obtain a representational dissimilarity matrix (RDM), you should use a distance metric that is insensitive to vector length, such as correlation distance or cosine distance.
 
+# Measuring semantic similarity of items
+
+Currently, code for examining the semantic vectors is only available in Matlab, though similar analysis can be done in python using Numpy, Scipy, and Matplotlib.
+
+In Matlab, first change directory to wiki2vec/ana (or add that directory to your path).
+
+Next, load the vector file that we created before:
+
+```matlab
+[vectors, items] = read_vectors('~/wiki2vec/items_vec.txt', 300);
+```
+
+This gives a cell array of the item names and the corresponding vectors. Calculate a representational dissimilarity matrix using correlation distance, and plot the resulting RDM:
+
+```matlab
+rdm = squareform(pdist(vectors, 'correlation'));
+plot_rdm(rdm);
+```
+
+This will show the dissimilarity of each pair of items in the stimulus pool.
+
 # Working with other stimulus sets
 
 Now that you know how to generate vectors for the sample stimulus set, you may want to apply the model to different data.
