@@ -6,16 +6,16 @@ The tutorial code has been tested on a Mac running MacOS 10.12 and Python 3.6. I
 
 # Installation
 
-First, download the wikisim code from GitHub. You can either just download the files, or use git clone:
+First, download the wiki2vec code from GitHub. You can either just download the files, or use git clone:
 
 ```bash
-git clone https://github.com/prestonlab/wikisim.git
+git clone https://github.com/prestonlab/wiki2vec.git
 ```
 
 Then, set up the package:
 
 ```bash
-cd wikisim/word2vec
+cd wiki2vec/word2vec
 make
 cd ..
 . setup.sh
@@ -55,7 +55,7 @@ prep-text.sh path_to_map_file ~/wikiw2v/wikitext ~/wikiw2v
 
 If any items are not found in Wikipedia, an error will be thrown. If this happens, go back to your map file to edit it and make sure that each item has a valid Wikipedia page.
 
-The easiest way to fix the item map is to search for items on Wikipedia directly, and copy the title of the correct page into your item map file (on the right side of the equal sign). If you're using an older version of Wikipedia with different titles, you may need to also [search the Wikipedia dump](https://github.com/prestonlab/wikisim/wiki/Finding-missing-items-in-a-Wikipedia-dump) to find the correct article for that version.
+The easiest way to fix the item map is to search for items on Wikipedia directly, and copy the title of the correct page into your item map file (on the right side of the equal sign). If you're using an older version of Wikipedia with different titles, you may need to also [search the Wikipedia dump](https://github.com/prestonlab/wiki2vec/wiki/Finding-missing-items-in-a-Wikipedia-dump) to find the correct article for that version.
 
 When `prep-text.sh` finishes, you should see a directory called itemtext_bag, which contains one text file for each item in the item map file. Each file contains a list of terms that represent the Wikipedia text for that item, and the number of times each term appeared. Look through the item files to make sure they look sensible. If not, you may need to select a different page to use for that item. The file for each item determines how the vector for that item will be created. If you wish, you may manually edit the files to remove unwanted terms, before running the next step; however, in testing, including all terms seems to give reasonable performance for a range of different items (including celebrities, landmarks, and common objects).
 
@@ -83,6 +83,6 @@ Beyonce Knowles=Beyoncé
 
 and keep adding lines until all of your stimuli are mapped to Wikipedia pages.
 
-If you are working on a Mac, there is another option which can speed things up substantially. The project includes an Applescript, `wikisim/prep/wikisearch.scpt`, to make it easier to work with a new stimulus set. It's a program that automates the process of moving to the next item, searching for it in Wikipedia, and entering the correct page title.
+If you are working on a Mac, there is another option which can speed things up substantially. The project includes an Applescript, `wiki2vec/prep/wikisearch.scpt`, to make it easier to work with a new stimulus set. It's a program that automates the process of moving to the next item, searching for it in Wikipedia, and entering the correct page title.
 
 Double-click on the script file to launch it. You must then select a text file that has one item per line. Then, you must select a file to write your map in. Next, the program will step through the items file, search for the item on Wikipedia (it will open in your first tab in Safari), and prompt you to enter the title of the correct page. After you type a title and hit return, the map line for that item will be written in your output file, and the program will search for the next item.
