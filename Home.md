@@ -10,3 +10,11 @@ First, install [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/wi
 
 Download the project code from github:
 `git clone git@github.com:prestonlab/wiki2vec.git`
+
+Download a [Wikipedia dump](https://dumps.wikimedia.org/) for whatever date is relevant for your study:
+
+`curl -o enwiki-pages-articles.xml.bz2 [URL to dump XML file]`
+
+For example:
+
+`curl -o enwiki-pages-articles.xml.bz2 https://dumps.wikimedia.org/enwiki/20191020/enwiki-20191020-pages-articles.xml.bz2`
