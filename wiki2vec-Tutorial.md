@@ -6,22 +6,7 @@ The tutorial code has been tested on a Mac running MacOS 10.12 and Python 3.6. I
 
 # Installation
 
-First, download the wiki2vec code from GitHub. You can either just download the files, or use git clone:
-
-```bash
-git clone https://github.com/prestonlab/wiki2vec.git
-```
-
-Then, set up the package:
-
-```bash
-cd wiki2vec/word2vec
-make
-cd ..
-. setup.sh
-```
-
-This will compile a modified version of the word2vec code, which is needed to read the vectors provided by Google. It will also add necessary scripts to your PATH and PYTHONPATH. Note that setup.sh must be sourced (i.e., `. setup.sh`) each time you open a new Terminal window. Alternatively, you can place the source command in your $HOME/.bashrc file so it will run each time you start a new terminal.
+First, follow the [installation instructions](https://github.com/prestonlab/wiki2vec/wiki#installation).
 
 For text processing of Wikipedia pages, you will need to install [nltk](https://www.nltk.org). You also need to install [numpy](http://www.numpy.org) for creation of the final article vectors.
 
