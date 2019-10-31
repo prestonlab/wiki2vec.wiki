@@ -15,7 +15,10 @@ Then, follow the general instructions below, using the Ubuntu terminal.
 ## General instructions
 
 Download the project code from github. In the terminal:
-`git clone https://github.com/prestonlab/wiki2vec.git`
+
+```bash
+git clone https://github.com/prestonlab/wiki2vec.git
+```
 
 Install necessary python packages:
 
