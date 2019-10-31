@@ -18,3 +18,7 @@ Download a [Wikipedia dump](https://dumps.wikimedia.org/) for whatever date is r
 For example:
 
 `curl -o enwiki-pages-articles.xml.bz2 https://dumps.wikimedia.org/enwiki/20191020/enwiki-20191020-pages-articles.xml.bz2`
+
+Download word2vec:
+
+`curl -o GoogleNews-vectors-negative300.bin.gz https://www.dropbox.com/s/dmwk9qwwkirboc8/GoogleNews-vectors-negative300.bin.gz?dl=0`
