@@ -12,10 +12,21 @@ sudo apt-get gcc
 
 Then, follow the general instructions below, using the Ubuntu terminal.
 
-## General
+## General instructions
 
 Download the project code from github. In the terminal:
 `git clone https://github.com/prestonlab/wiki2vec.git`
+
+Then, set up the package:
+
+```bash
+cd wiki2vec/word2vec
+make
+cd ..
+. setup.sh
+```
+
+This will compile a modified version of the word2vec code, which is needed to read the vectors provided by Google. It will also add necessary scripts to your PATH and PYTHONPATH. Note that setup.sh must be sourced (i.e., `. setup.sh`) each time you open a new Terminal window. Alternatively, you can place the source command in your $HOME/.bashrc file so it will run each time you start a new terminal.
 
 # Downloading data
 
