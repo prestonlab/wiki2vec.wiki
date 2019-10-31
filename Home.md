@@ -21,4 +21,4 @@ For example:
 
 Download word2vec:
 
-`curl -o GoogleNews-vectors-negative300.bin.gz https://www.dropbox.com/s/dmwk9qwwkirboc8/GoogleNews-vectors-negative300.bin.gz?dl=0`
+`curl -o GoogleNews-vectors-negative300.bin.gz https://dl.dropboxusercontent.com/s/dmwk9qwwkirboc8/GoogleNews-vectors-negative300.bin.gz`
