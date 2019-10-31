@@ -4,8 +4,18 @@
 
 First, install [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and a Linux distribution such as [Ubuntu](https://docs.microsoft.com/en-us/windows/wsl/install-win10#install-your-linux-distribution-of-choice).
 
-Download the project code from github:
-`git clone git@github.com:prestonlab/wiki2vec.git`
+Install tools for compiling code:
+```bash
+sudo apt-get make
+sudo apt-get gcc
+```
+
+Then, follow the general instructions below, using the Ubuntu terminal.
+
+## General
+
+Download the project code from github. In the terminal:
+`git clone https://github.com/prestonlab/wiki2vec.git`
 
 # Downloading data
 
