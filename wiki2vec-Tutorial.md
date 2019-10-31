@@ -2,13 +2,7 @@
 
 This tutorial walks through creating the wiki2vec model used in Zippi et al. in prep. It uses the Wikipedia text from 2/19/15 and Google's publicly available pre-trained word2vec vectors, and generates a model for the 60 famous people and 60 famous places used in the paper.
 
-The tutorial code has been tested on a Mac running MacOS 10.12 and Python 3.6. It will probably work on other systems with Bash and Python; please open an issue on GitHub if you notice problems.
-
-# Installation
-
-First, follow the [installation instructions](https://github.com/prestonlab/wiki2vec/wiki#installation).
-
-For text processing of Wikipedia pages, you will need to install [nltk](https://www.nltk.org). You also need to install [numpy](http://www.numpy.org) for creation of the final article vectors.
+The tutorial code has been tested on a Mac running MacOS 10.12 and Python 3.6, with limited testing on Windows 10 with Windows Subsystem for Linux. See [installation instructions](https://github.com/prestonlab/wiki2vec/wiki#installation) for installation details.
 
 # Getting data
 
