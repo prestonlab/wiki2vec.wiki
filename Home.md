@@ -50,7 +50,10 @@ For example:
 
 Download word2vec:
 
-`curl -o GoogleNews-vectors-negative300.bin.gz https://dl.dropboxusercontent.com/s/dmwk9qwwkirboc8/GoogleNews-vectors-negative300.bin.gz`
+```bash
+curl -o GoogleNews-vectors-negative300.bin.gz https://dl.dropboxusercontent.com/s/dmwk9qwwkirboc8/GoogleNews-vectors-negative300.bin.gz
+gunzip GoogleNews-vectors-negative300.bin.gz
+```
 
 # Using wiki2vec to measure conceptual similarity
 
