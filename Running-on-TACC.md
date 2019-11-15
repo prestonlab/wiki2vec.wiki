@@ -30,7 +30,7 @@ The first command should display the path to the `prep-text.sh` script, and the 
 
 In `/work/03206/mortonne/stampede2/wikipedia`, there is:
 * `vectors.txt` - all 3 million word2vec vectors
-* `enwiki-20191020` - directory with text for all wikipedia pages, downloaded on 2019-10-20
+* `enwiki-20191020` - directory with text for all wikipedia pages
 * `wiki2vec` - directory with code for wiki2vec, downloaded from GitHub
 
 You'll need to add a map file for the items you're getting vectors for. From a terminal on your local machine (not ssh-ing into Stampede), replacing `[username]` with your user name, if the map file is in your current directory as `item_map.txt`:
@@ -38,3 +38,5 @@ You'll need to add a map file for the items you're getting vectors for. From a t
 ```bash
 scp item_map.txt [username]@stampede2.tacc.utexas.edu:/work/03206/mortonne/stampede2/wikipedia
 ```
+
+SCP works using a similar process as starting an ssh session, and will require entering your password and two-factor authentication. Once it finishes, you should see the item_map.txt file in the wikipedia directory on Stampede.
